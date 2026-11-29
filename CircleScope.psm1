@@ -109,7 +109,7 @@ function Get-ArtifactsForSpecificJob {
   catch {
     $statusCode = [int]$_.Exception.Response.StatusCode
     if($statusCode -eq 404) {
-      Write-Host "Either there are no env vars or you don't have necessary permissions."
+      Write-Host "Either there are no artifacts or you don't have necessary permissions."
     }
     else {
       Write-Host "Request failed: $($_.Exception.Message)"
